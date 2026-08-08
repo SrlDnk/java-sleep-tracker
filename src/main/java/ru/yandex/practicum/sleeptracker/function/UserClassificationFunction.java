@@ -11,6 +11,11 @@ import java.util.stream.Collectors;
 
 public class UserClassificationFunction implements Function<List<SleepingSession>, SleepAnalysisResult> {
 
+    private static final LocalTime OWL_BEDTIME = LocalTime.of(23, 0);
+    private static final LocalTime OWL_WAKE_TIME = LocalTime.of(9, 0);
+    private static final LocalTime LARK_BEDTIME = LocalTime.of(22, 0);
+    private static final LocalTime LARK_WAKE_TIME = LocalTime.of(7, 0);
+
     @Override
     public SleepAnalysisResult apply(List<SleepingSession> sessions) {
         SleepType sleepType;
@@ -38,12 +43,11 @@ public class UserClassificationFunction implements Function<List<SleepingSession
     }
 
     private SleepType typeOf(SleepingSession session) {
-        if (session.getStartSleeping().toLocalTime().isAfter(LocalTime.of(23, 0)) &&
-                session.getEndSleeping().toLocalTime().isAfter(LocalTime.of(9, 0))) {
+        if (session.getStartSleeping().toLocalTime().isAfter(OWL_BEDTIME) &&
+                session.getEndSleeping().toLocalTime().isAfter(OWL_WAKE_TIME)) {
             return SleepType.OWL;
-        } else if (session.getStartSleeping().toLocalTime().isBefore(
-                LocalTime.of(22, 0)) && session.getEndSleeping().toLocalTime()
-                .isBefore(LocalTime.of(7, 0))) {
+        } else if (session.getStartSleeping().toLocalTime().isBefore(LARK_BEDTIME)
+                && session.getEndSleeping().toLocalTime().isBefore(LARK_WAKE_TIME)) {
             return SleepType.LARK;
         } else {
             return SleepType.PIGEON;

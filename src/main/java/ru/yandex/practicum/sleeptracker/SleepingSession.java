@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class SleepingSession {
+
+    public static final LocalTime NIGHT_END = LocalTime.of(6, 0);
     private LocalDateTime startSleeping;
     private LocalDateTime endSleeping;
     private SleepQuality sleepQuality;
@@ -37,7 +39,7 @@ public class SleepingSession {
         if (!startSleeping.toLocalDate().equals(endSleeping.toLocalDate())) {
             return true;
         } else {
-            return startSleeping.toLocalTime().isBefore(LocalTime.of(6, 0));
+            return startSleeping.toLocalTime().isBefore(NIGHT_END);
         }
     }
 }
